@@ -86,6 +86,21 @@ To control the repeat behavior, you can use one or more filters -
  * `time_gap` forces minimum distances between repeated keypresses, e.g. value: 0.3 means 300 ms
  * `pattern` calculates the modulo of the number of repeats and only let's a repeat pass if the result is 0 - so if a remote sends each repeat 3 times, set it to 3
 
+## Usage
+```shell
+$ uv run main.py -h
+usage: pyeventlircd [-h] [-s LIRC_SOCKET] [-l {CRITICAL,FATAL,ERROR,WARN,WARNING,INFO,DEBUG,NOTSET}]
+
+read events from input devices and output them on a lircd-compatible socket
+
+options:
+  -h, --help            show this help message and exit
+  -s, --lirc-socket LIRC_SOCKET
+                        path of the lirc-compatible socket to create
+  -l, --loglevel {CRITICAL,FATAL,ERROR,WARN,WARNING,INFO,DEBUG,NOTSET}
+                        set loglevel (default: WARNING)
+```
+
 ## Starting pyeventlircd
 ```shell
 sudo uv run main.py
